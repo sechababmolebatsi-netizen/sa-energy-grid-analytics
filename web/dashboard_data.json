@@ -1,0 +1,160 @@
+{
+  "generated_at": "2026-12-08 23:55",
+  "kpis": {
+    "total_events": 360,
+    "total_hours": 1569.1,
+    "avg_stage": 5.07,
+    "peak_mw_shed": 14506
+  },
+  "by_province": [
+    {
+      "province": "Mpumalanga",
+      "events": 42,
+      "total_hours": 310.1,
+      "avg_mw": 8750
+    },
+    {
+      "province": "Limpopo",
+      "events": 50,
+      "total_hours": 251.7,
+      "avg_mw": 5770
+    },
+    {
+      "province": "Western Cape",
+      "events": 39,
+      "total_hours": 243.2,
+      "avg_mw": 6915
+    },
+    {
+      "province": "Free State",
+      "events": 43,
+      "total_hours": 163.0,
+      "avg_mw": 3979
+    },
+    {
+      "province": "KwaZulu-Natal",
+      "events": 36,
+      "total_hours": 147.7,
+      "avg_mw": 4608
+    },
+    {
+      "province": "North West",
+      "events": 44,
+      "total_hours": 145.2,
+      "avg_mw": 3496
+    },
+    {
+      "province": "Eastern Cape",
+      "events": 38,
+      "total_hours": 132.2,
+      "avg_mw": 3901
+    },
+    {
+      "province": "Gauteng",
+      "events": 31,
+      "total_hours": 117.0,
+      "avg_mw": 4194
+    },
+    {
+      "province": "Northern Cape",
+      "events": 37,
+      "total_hours": 59.0,
+      "avg_mw": 1794
+    }
+  ],
+  "by_month": [
+    {
+      "month": "2026-01",
+      "total_hours": 149.0,
+      "avg_stage": 5.1
+    },
+    {
+      "month": "2026-02",
+      "total_hours": 145.4,
+      "avg_stage": 5.1
+    },
+    {
+      "month": "2026-03",
+      "total_hours": 170.1,
+      "avg_stage": 5.05
+    },
+    {
+      "month": "2026-04",
+      "total_hours": 98.7,
+      "avg_stage": 4.5
+    },
+    {
+      "month": "2026-05",
+      "total_hours": 137.1,
+      "avg_stage": 5.21
+    },
+    {
+      "month": "2026-06",
+      "total_hours": 132.7,
+      "avg_stage": 5.24
+    },
+    {
+      "month": "2026-07",
+      "total_hours": 149.7,
+      "avg_stage": 5.39
+    },
+    {
+      "month": "2026-08",
+      "total_hours": 157.6,
+      "avg_stage": 5.0
+    },
+    {
+      "month": "2026-09",
+      "total_hours": 95.3,
+      "avg_stage": 4.87
+    },
+    {
+      "month": "2026-10",
+      "total_hours": 160.4,
+      "avg_stage": 5.13
+    },
+    {
+      "month": "2026-11",
+      "total_hours": 173.1,
+      "avg_stage": 5.02
+    }
+  ],
+  "by_stage": [
+    {
+      "stage": "Stage 1",
+      "count": 39
+    },
+    {
+      "stage": "Stage 2",
+      "count": 44
+    },
+    {
+      "stage": "Stage 3",
+      "count": 36
+    },
+    {
+      "stage": "Stage 4",
+      "count": 34
+    },
+    {
+      "stage": "Stage 5",
+      "count": 41
+    },
+    {
+      "stage": "Stage 6",
+      "count": 42
+    },
+    {
+      "stage": "Stage 7",
+      "count": 38
+    },
+    {
+      "stage": "Stage 8",
+      "count": 42
+    },
+    {
+      "stage": "Stage 9",
+      "count": 44
+    }
+  ]
+}

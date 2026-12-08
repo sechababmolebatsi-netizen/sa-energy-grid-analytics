@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GridPulse SA | South African Energy Grid Analytics</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Soft Pastel Hero Background -->
+  <div class="hero-backdrop"></div>
+
+  <div class="page-wrapper">
+    <!-- Top SaaS Navbar -->
+    <nav class="navbar">
+      <div class="nav-brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>GridPulse<span class="brand-accent">SA</span></span>
+      </div>
+
+      <div class="nav-links">
+        <a href="#dashboard-window" class="active">OVERVIEW</a>
+        <a href="#analytics-section">ANALYTICS</a>
+        <a href="#provinces-section">PROVINCES</a>
+        <a href="#pipeline-section">ETL PIPELINE</a>
+      </div>
+
+      <a href="https://github.com" target="_blank" rel="noopener" class="btn-outline-pill">
+        VIEW GITHUB REPO
+      </a>
+    </nav>
+
+    <!-- Editorial Centered Hero -->
+    <header class="hero-section">
+      <h1>
+        Your Data-Driven<br />
+        <span class="gradient-text">Energy Grid</span> Intelligence
+      </h1>
+      <p class="hero-sub">
+        Track, aggregate, and analyze South African load shedding telemetry through an automated Python 3.12 &amp; SQLite ETL pipeline.
+      </p>
+      <div class="hero-cta">
+        <a href="#dashboard-window" class="btn-outline-pill hero-btn">EXPLORE LIVE TELEMETRY</a>
+      </div>
+    </header>
+
+    <!-- Floating SaaS Application Frame -->
+    <main id="dashboard-window" class="app-frame">
+      <!-- Left App Sidebar -->
+      <aside class="app-sidebar">
+        <div class="sidebar-top">
+          <div class="sidebar-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <ul class="sidebar-menu">
+            <li class="active" data-nav="all">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              <span>Dashboard</span>
+            </li>
+            <li data-nav="analytics-section">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span>Monthly Trends</span>
+            </li>
+            <li data-nav="provinces-section">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span>Provinces</span>
+            </li>
+            <li data-nav="stage-section">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Stage Mix</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="analyst-badge">
+            <div class="avatar">SM</div>
+            <div class="analyst-info">
+              <span class="analyst-name">Sechaba Molebatsi</span>
+              <span class="analyst-role">Data Analyst • AZ-900</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main App Workspace -->
+      <div class="app-workspace">
+        <!-- Workspace Top Tabs & Region Filter -->
+        <div class="workspace-topbar">
+          <div class="workspace-tabs">
+            <button class="tab-btn active" data-filter="ALL">NATIONAL OVERVIEW</button>
+            <button class="tab-btn" data-filter="Gauteng">GAUTENG</button>
+            <button class="tab-btn" data-filter="Western Cape">WESTERN CAPE</button>
+            <button class="tab-btn" data-filter="KwaZulu-Natal">KWAZULU-NATAL</button>
+            <button class="tab-btn" data-filter="Free State">FREE STATE</button>
+          </div>
+
+          <div class="filter-pill">
+            <select id="provinceFilter" aria-label="Filter by Province">
+              <option value="ALL">All 9 Provinces</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 4 Soft-Icon KPI Stat Pills -->
+        <section class="kpi-strip">
+          <div class="kpi-item">
+            <div class="kpi-icon soft-purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div class="kpi-meta">
+              <span class="kpi-title">Outage Events</span>
+              <strong id="kpiEvents">-</strong>
+            </div>
+          </div>
+
+          <div class="kpi-item">
+            <div class="kpi-icon soft-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="kpi-meta">
+              <span class="kpi-title">Total Downtime</span>
+              <strong id="kpiHours">-</strong>
+            </div>
+          </div>
+
+          <div class="kpi-item">
+            <div class="kpi-icon soft-peach">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div class="kpi-meta">
+              <span class="kpi-title">Severity Index</span>
+              <strong id="kpiStage">-</strong>
+            </div>
+          </div>
+
+          <div class="kpi-item">
+            <div class="kpi-icon soft-mint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <div class="kpi-meta">
+              <span class="kpi-title" id="labelMw">Peak MW Shed</span>
+              <strong id="kpiMw">-</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Primary Spline Area Analytics Card (Matches Reference Hero Chart) -->
+        <section id="analytics-section" class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>Analytics — Monthly Outage Trajectory (2026)</h2>
+              <p>Smooth time-series curtailment hours &amp; cumulative baseline across 2026</p>
+            </div>
+            <div class="chart-legend-pills">
+              <span class="legend-dot mint">Outage Hours</span>
+              <span class="legend-dot peach">Rolling Avg</span>
+              <span class="legend-dot lavender">Grid Target</span>
+            </div>
+          </div>
+          <div class="canvas-container main-chart">
+            <canvas id="monthChart"></canvas>
+          </div>
+        </section>
+
+        <!-- Secondary Two-Column Breakdown -->
+        <div class="two-col-grid">
+          <section id="provinces-section" class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2>Regional Impact by Province</h2>
+                <p>Click a bar to filter telemetry by province</p>
+              </div>
+            </div>
+            <div class="canvas-container sub-chart">
+              <canvas id="provinceChart"></canvas>
+            </div>
+          </section>
+
+          <section id="stage-section" class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2>Load Shedding Stage Mix</h2>
+                <p>Event frequency distribution (Stages 1–6)</p>
+              </div>
+            </div>
+            <div class="canvas-container sub-chart">
+              <canvas id="stageChart"></canvas>
+            </div>
+          </section>
+        </div>
+
+        <!-- Clean Provincial Summary Table -->
+        <section id="pipeline-section" class="panel-card table-card">
+          <div class="panel-header">
+            <div>
+              <h2>SQLite Aggregated Provincial Ledger</h2>
+              <p>Click any province row to cross-filter the dashboard metrics above</p>
+            </div>
+            <span class="pill-tag">360 ETL Records</span>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Province</th>
+                  <th>Events</th>
+                  <th>Total Hours</th>
+                  <th>Avg MW Curtailed</th>
+                  <th>National Share</th>
+                </tr>
+              </thead>
+              <tbody id="provinceTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>Built by <strong>Sechaba Bokang Molebatsi</strong> • Junior Software Developer &amp; Data Analyst (Bloemfontein, SA)</p>
+      <p>Python 3.12 • SQLite3 • Chart.js</p>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
